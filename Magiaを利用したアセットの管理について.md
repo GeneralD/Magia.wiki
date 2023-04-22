@@ -63,6 +63,7 @@ mint run magia summon Assets -q 10000 -s 1 -o Output -r data.sqlite
 `.gitignore`は各自の環境に合わせて汎用的なフォーマットを使えば良いが、出力先ディレクトリを追加しておくことを推奨する。
 今回の例ではOutput。
 
+例
 ```
 .DS_Store
 /Output
