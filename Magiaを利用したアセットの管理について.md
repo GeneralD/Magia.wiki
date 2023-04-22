@@ -11,7 +11,13 @@ Magiaを利用したアセットの管理のベストプラクティスは、入
 
 # 推奨するリポジトリ構造
 - Assets/
+  - config.yml
+  - レイヤーディレクトリ/
+  - レイヤーディレクトリ/
+  - レイヤーディレクトリ/
+  - ...
 - Mintfile
+- data.sqlite
 - gen.sh
 - .gitignore
 
@@ -26,4 +32,38 @@ Magiaはバージョンによってサポートしている機能や`config`の�
 例
 ```:Mintfile
 GeneralD/Magia@1.0.6
+```
+
+## data.sqlite
+初めて出力した際に出力先ディレクトリ内に`data.sqlite`が生成されているので`.gitignore`されていない場所に移動する。
+1番から100個出力した場合、idが1から100に対しての出力が登録される。  
+その後、`-r`オプションでそのデータベースを指定して1番から300個出力したとする。
+このケースで言えば101から300番は未登録のidであり、これら未登録分は新規で抽選されデータベースに追加登録される。
+1から100番はidがデータベースに存在するので再現される。
+データベースに変更があった場合、更新されたものを再度移動して保管すると良い。
+
+## gen.sh
+ここで生成の際の処理を直列に記述する。
+まず`mint bootstrap`で`Mintfile`で指定したバージョンを利用できる状態にする。
+mkdirで出力先ディレクトリを作成する。このディレクトリを`.gitignore`に追加しておくことを推奨。
+最後に`mint run magia`でMagiaを起動する。オプションを適せん指定する。
+`-r`オプションで`data.sqlite`のパスを指定する。
+
+例
+```sh:gen.sh
+#!/usr/bin/env sh
+
+mint bootstrap
+
+mkdir Output
+mint run magia summon Assets -q 10000 -s 1 -o Output -r data.sqlite
+```
+
+## .gitignore
+`.gitignore`は各自の環境に合わせて汎用的なフォーマットを使えば良いが、出力先ディレクトリを追加しておくことを推奨する。
+今回の例ではOutput。
+
+```
+.DS_Store
+/Output
 ```
