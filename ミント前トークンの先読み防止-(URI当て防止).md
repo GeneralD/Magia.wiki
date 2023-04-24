@@ -1,4 +1,4 @@
-# ミント前トークンの先読み防止
+# ファイル名の難読化（暗号化）
 
 ```shell
 magia summon [アセットフォルダ] -o [出力先] -k --name-format "Magia%d"
